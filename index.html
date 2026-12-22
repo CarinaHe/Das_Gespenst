@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tine und das Gespenst</title>
-<meta name="claude:search" content="Tine und das Gespenst: drei kleine animierte Filme (Sommer, Herbst, Winter). Dazu zwei Spiele: Wie bekommt man Tine? und Wie wird man Tine los? Im Herbst fährt Tine auf Urlaub und schreibt Carina ständig Nachrichten, und Carina wundert sich. Im Winter ist Tine krank, Carina besucht sie, bis das Gespenst aus Tine spricht und Carina geht. Im Sommer ist Tine auf Partys mit Carina verliebt und strahlend, auf dem Heimweg legt sich ein Gespenst über sie und sie wird grau und steif. Gezeichneter, verspielter Stil.">
+<meta name="claude:search" content="Tine und das Gespenst: drei kleine animierte Filme (Sommer, Herbst, Winter). Dazu zwei Spiele: Wie bekommt man Tine? und Beziehung mit Tine Im Herbst fährt Tine auf Urlaub und schreibt Carina ständig Nachrichten, und Carina wundert sich. Im Winter ist Tine krank, Carina besucht sie, bis das Gespenst aus Tine spricht, Carina sauer geht und Tine grau in ihrer sicheren Einsamkeit bleibt. Im Sommer ist Tine auf Partys mit Carina verliebt und strahlend, auf dem Heimweg legt sich ein Gespenst über sie und sie wird grau und steif. Gezeichneter, verspielter Stil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -137,7 +137,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <button class="film" data-film="sommer"><span class="jz" style="background:#ffd54a">☀</span><span class="nr">Film 1</span><b>Sommer</b></button>
       <button class="film" data-film="spiel2"><span class="jz" style="background:#ffc2d6">💘</span><span class="nr">Spiel 1</span><b>Wie bekommt man Tine?</b></button>
       <button class="film" data-film="herbst"><span class="jz" style="background:#e8a33d">🍂</span><span class="nr">Film 2</span><b>Herbst</b></button>
-      <button class="film" data-film="spiel"><span class="jz" style="background:#d6d3e0">👻</span><span class="nr">Spiel 2</span><b>Wie wird man Tine los?</b></button>
+      <button class="film" data-film="spiel"><span class="jz" style="background:#d6d3e0">👻</span><span class="nr">Spiel 2</span><b>Beziehung mit Tine</b></button>
       <button class="film" data-film="winter"><span class="jz" style="background:#bfe3f5">❄</span><span class="nr">Film 3</span><b>Winter</b></button>
     </div>
   </div>
@@ -330,7 +330,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 </section>
 <section data-v="winter">
   <div class="szene">
-    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Film Winter: Tine ist krank und liegt im Bett. Carina besucht sie immer wieder und bringt ihr etwas. Tine bekommt immer mehr Angst und wird grau, bis das Gespenst aus ihr spricht. Am Ende geht Carina.">
+    <svg id="wSvg" viewBox="0 0 1200 520" role="img" aria-label="Film Winter: Tine ist krank und liegt im Bett. Carina besucht sie immer wieder und bringt ihr etwas. Tine bekommt immer mehr Angst und wird grau. Beim letzten Besuch sitzen sie am Tisch, das Gespenst spricht aus Tine, Carina geht sauer, und Tine bleibt grau in ihrer sicheren Einsamkeit.">
       <defs>
         <linearGradient id="wWand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3ea"/><stop offset="1" stop-color="#aab6d6"/></linearGradient>
         <linearGradient id="wNacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a66"/><stop offset="1" stop-color="#6d7fb0"/></linearGradient>
@@ -343,7 +343,8 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <path d="M760 80h190v180H760zM855 80v180M760 170h190" fill="none" stroke="#22183a" stroke-width="4"/>
       <g stroke="#22183a" stroke-width="3">
         <rect x="40" y="230" width="110" height="210" fill="#8a6a4a"/><circle cx="135" cy="340" r="5" fill="#ffd54a"/>
-        <path d="M210 440v-110q0-18 18-18h260q18 0 18 18v110" fill="#6f7fa8"/><rect x="225" y="378" width="266" height="52" rx="12" fill="#8595bd"/>
+        <rect x="218" y="292" width="12" height="148" rx="4" fill="#a87a52"/><rect x="218" y="398" width="70" height="10" fill="#a87a52"/><path d="M282 408v32" stroke-width="5" stroke="#5a3825"/>
+        <rect x="590" y="292" width="12" height="148" rx="4" fill="#a87a52"/><rect x="532" y="398" width="70" height="10" fill="#a87a52"/><path d="M538 408v32" stroke-width="5" stroke="#5a3825"/>
         <rect x="600" y="360" width="110" height="80" fill="#a87a52"/><path d="M600 395h110" stroke-width="2"/>
         <rect x="1130" y="290" width="34" height="150" rx="6" fill="#a87a52"/>
         <rect x="730" y="388" width="420" height="40" fill="#a87a52"/>
@@ -352,11 +353,14 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <rect y="440" width="1200" height="80" fill="#7a6a8a"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
       <g id="wDinge"></g>
       <g id="wTine"><g id="wTineBunt"></g><g id="wTineGrau" filter="url(#wGrau)" opacity="0"></g></g>
-      <path d="M848 336q104-16 210 0q14 34 4 72H842q-10-38 6-72z" fill="#e8a3c0" stroke="#22183a" stroke-width="3"/>
-      <path d="M880 352q22 14 0 40M940 348q22 16 0 44M1000 348q22 16 0 44" fill="none" stroke="#c97a9e" stroke-width="2"/>
+      <g id="wTineSitzt"><g id="wTsBunt"></g><g id="wTsGrau" filter="url(#wGrau)" opacity="0"></g></g>
+      <path id="wDeckeFlach" d="M846 372q104-8 212 0q8 18 4 36H842q-4-18 4-36z" fill="#e8a3c0" stroke="#22183a" stroke-width="3"/>
+      <g id="wDecke"><path d="M848 336q104-16 210 0q14 34 4 72H842q-10-38 6-72z" fill="#e8a3c0" stroke="#22183a" stroke-width="3"/>
+      <path d="M880 352q22 14 0 40M940 348q22 16 0 44M1000 348q22 16 0 44" fill="none" stroke="#c97a9e" stroke-width="2"/></g>
+      <g id="wC"></g>
+      <g id="wTisch" stroke="#22183a" stroke-width="3"><path d="M322 360h168l8 80H314Z" fill="#f2e2c9"/><path d="M332 372l-6 68M360 372l-4 68M390 372v68M420 372v68M450 372l4 68M478 372l6 68" stroke="#e0c9a8" stroke-width="2"/><rect x="316" y="352" width="180" height="12" rx="4" fill="#f2e2c9"/><path d="M380 352v-14h22v14" fill="#9fc7e8"/></g>
       <rect id="wKalt" width="1200" height="520" fill="#7f8aa8" opacity="0" pointer-events="none"/>
       <g id="wGeist" opacity="0"></g>
-      <g id="wC"></g>
       <g id="wFx"></g>
       <g id="wBlasen"></g>
       <text id="wZwischen" x="600" y="50" text-anchor="middle" font-family="Caveat,cursive" font-size="40" fill="#22183a" opacity="0"></text>
@@ -396,7 +400,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <g id="sFx"></g>
       <g id="sBlasen"></g>
     </svg>
-    <div class="deckblatt" id="sStart"><div class="zettel"><h2>Wie wird man Tine los?</h2><p id="sIntro"></p><p id="sIntro2" style="font-weight:800"></p><button class="knopf gross" id="sLos">Los geht's</button></div></div>
+    <div class="deckblatt" id="sStart"><div class="zettel"><h2>Beziehung mit Tine</h2><p id="sIntro"></p><p id="sIntro2" style="font-weight:800"></p><button class="knopf gross" id="sLos">Los geht's</button></div></div>
     <div class="deckblatt" id="sSieg" hidden><div class="zettel"><h2 id="sSiegTitel">Geschafft!</h2><p id="sSiegText"></p><button class="knopf" id="sNochmal">Nochmal spielen</button> <button class="knopf zart" id="sZurueck">Zu den Filmen</button></div></div>
   </div>
   <div class="aktionen" id="sWahl"></div>
@@ -490,11 +494,12 @@ const WINTER_PANIK = ["Ich halte es nicht aus.", "Mir geht es so schlecht.", "Ic
 const WINTER_TROST = ["Ist okay.", "Ich bin bei dir.", "Wir schaffen das."];
 const WINTER_GESPENST = ["Ich liebe dich nicht.", "Ich hab dich nie geliebt.", "Ich begehre dich nicht."];
 const WINTER_CARINA_DENKT = ["Wie kann ich ihr helfen?", "Sie checkt nicht, was sie fühlt.", "Sie ist so arm …"];
-const WINTER_STIRN = "Das pack ich nicht.";
-const WINTER_GEHEN = ["Also, wenn du unbedingt willst, dass ich gehe, dann geh ich halt.", "Dafür bin ich mir echt zu schade."];
+const WINTER_STIRN = "Das packt ja keiner!";
+const WINTER_GEHEN = ["Mir reicht's … ich bin weg."];
+const WINTER_TINE_ALLEIN = ["Ahhh, endlich wieder die sichere Einsamkeit.", "Und melden brauch ich mich bei ihr auch nicht mehr, also alles gut gelöst für mich.", "Besser einsam sein, als vor Verlust Angst haben zu müssen."];
 const WINTER_ENDE = "Ende";
 
-// Spiel 2 „Wie wird man Tine los?“
+// Spiel 2 „Beziehung mit Tine“
 // Nette Taten: [Knopf, was Carina sagt, was Tine antwortet, wie viel grauer sie wird (in %), denkt sie es nur?]
 const SPIEL_TATEN = [
   ["Kaffee bringen", "Ich hab dir einen Kaffee mitgebracht.", "Warum machst du das?", 14, false],
@@ -1056,7 +1061,7 @@ const HERBST = (() => {
   return {reset, tick};
 })();
 
-// =============== Spiel 2: Wie wird man Tine los? ===============
+// =============== Spiel 2: Beziehung mit Tine ===============
 const SPIEL = (() => {
   const B = 450, SK = 1.6, KOPF = B - 150 * SK - 8, CX = 380, TX0 = 800;
   let wert, anzeige, zahl, phase, pt, blasen, herzT, wartet;
@@ -1173,7 +1178,9 @@ const SPIEL = (() => {
 const WINTER = (() => {
   const B = 450, SK = 1.5, KOPF = B - 150 * SK - 8, TUER = 95, BETT_C = 520;
   const TK = {x: 1072, y: 325};          // wo Tines Kopf im Bett ist (für Sprechblasen)
-  const BESUCH = 10, LETZTER = 46, VOR = 2.6;
+  const STUHL_C = 250, STUHL_T = 560, SITZ = 508, KOPF_S = SITZ - 150 * SK - 8;
+  const BESUCH = 10, LETZTER = 51, VOR = 2.6;
+  let sitzt, sauer;
   let t, laeuft, warte, blasen, fertig, gesagt, akt, grau, grauZiel, stirn;
   // Carina mit umschaltbaren Armen (normal / Hand an der Stirn)
   const ARME = '<rect x="-21" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/><rect x="13" y="-112" width="8" height="48" rx="4" fill="#5b8dd6"' + S + '/>' +
@@ -1186,6 +1193,11 @@ const WINTER = (() => {
   const TRAURIG = '<rect x="4" y="-129" width="10" height="5" fill="#f2c9a5"/><path d="M5-124q3.5-3.5 7 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>';
   $("wTineBunt").innerHTML = figurDu("wtb", TRAURIG);
   $("wTineGrau").innerHTML = figurDu("wtg", MUND_GRAU);
+  $("wTsBunt").innerHTML = figurDu("wsb", TRAURIG);
+  $("wTsGrau").innerHTML = figurDu("wsg", MUND_GRAU);
+  const sitzen = (p, an) => { for (const k of ["1", "2"]) $(p + k).setAttribute("transform", an ? "rotate(-90," + (k === "1" ? -5 : 5) + ",-72)" : ""); };
+  const MUND_LACHEN = $("wcM").innerHTML;
+  const MUND_SAUER = '<path d="M5-125h7" stroke="#22183a" stroke-width="2" stroke-linecap="round"/><path d="M2-142l9 3" stroke="#22183a" stroke-width="2.2" stroke-linecap="round"/>';
   $("wGeist").innerHTML = GEIST;
   $("wBlasen").innerHTML = blaseHTML("wBc") + denkHTML("wBd") + blaseHTML("wBt") + denkHTML("wBe");
   // Mitbringsel
@@ -1210,11 +1222,14 @@ const WINTER = (() => {
   WINTER_TROST.forEach((x, i) => LETZT.push([9.8 + i * 2.2, () => { carinaSagt(x, false); grauZiel = Math.min(1, 0.6 + (i + 1) * 0.4 / WINTER_TROST.length); }]));
   WINTER_GESPENST.forEach((x, i) => LETZT.push([17.6 + i * 2.2, () => { tineSagt(x, false); }]));
   WINTER_CARINA_DENKT.forEach((x, i) => LETZT.push([24.4 + i * 2.2, () => { carinaSagt(x, true); }]));
-  LETZT.push([33.6, () => { stirn = true; carinaSagt(WINTER_STIRN, false, 2.2); }]);
-  LETZT.push([35.9, () => { stirn = false; }]);
-  WINTER_GEHEN.forEach((x, i) => LETZT.push([36.2 + i * 3, () => { carinaSagt(x, false, 2.8); }]));
+  LETZT.push([2.5, () => { sitzt = true; }]);
+  LETZT.push([33.4, () => { sitzt = false; sauer = true; stirn = true; carinaSagt(WINTER_STIRN, false, 2.2); }]);
+  LETZT.push([35.8, () => { stirn = false; }]);
+  WINTER_GEHEN.forEach((x, i) => LETZT.push([36.2 + i * 2.6, () => { carinaSagt(x, false, 2.4); }]));
+  WINTER_TINE_ALLEIN.forEach((x, i) => LETZT.push([41.4 + i * 3, () => { tineSagt(x, true); blasen.e.rest = 2.8; }]));
+  LETZT.sort((p, q) => p[0] - q[0]);
   function reset() {
-    t = 0; laeuft = false; warte = 1.5; fertig = false; gesagt = 0; akt = -1; grau = 0; grauZiel = 0; stirn = false;
+    t = 0; laeuft = false; warte = 1.5; fertig = false; gesagt = 0; akt = -1; grau = 0; grauZiel = 0; stirn = false; sitzt = false; sauer = false;
     blasen = {c: {text: "", rest: 0}, d: {text: "", rest: 0}, t: {text: "", rest: 0}, e: {text: "", rest: 0}};
     $("wFx").innerHTML = ""; $("wEnde").hidden = true; $("wTitel").textContent = "Winter";
     zeichne(0);
@@ -1261,16 +1276,20 @@ const WINTER = (() => {
     $("wZwischen").setAttribute("opacity", (zw ? Math.min(ein(0.2, 0.8, lt), 1 - ein(2.2, 2.8, lt)) : 0).toFixed(2));
     // Carina: herein, ans Bett, wieder hinaus
     let cx = -100, cBlick = 1, geht = false;
+    const ZIEL = letzter ? STUHL_C : BETT_C;
     if (n >= 0) {
-      const raus0 = letzter ? 41.5 : 7, raus1 = letzter ? 44 : 9;
-      const rein = ein(0.5, 2.5, lt), raus = ein(raus0, raus1, lt);
-      if (lt < raus0) { cx = TUER + (BETT_C - TUER) * rein; geht = rein > 0 && rein < 1; }
-      else { cx = BETT_C - (BETT_C - TUER) * raus; cBlick = -1; geht = raus < 1; }
+      const raus0 = letzter ? 38.6 : 7, raus1 = letzter ? 40.6 : 9;
+      const rein = ein(0.5, 2.3, lt), raus = ein(raus0, raus1, lt);
+      if (lt < raus0) { cx = TUER + (ZIEL - TUER) * rein; geht = rein > 0 && rein < 1; }
+      else { cx = ZIEL - (ZIEL - TUER) * raus; cBlick = -1; geht = raus < 1; }
       $("wC").setAttribute("opacity", (lt < 0.5 ? ein(0.2, 0.5, lt) : 1 - ein(raus1 - 0.3, raus1, lt)).toFixed(2));
     }
     const schritt = Math.sin(T * 9);
-    $("wC").setAttribute("transform", "translate(" + cx.toFixed(1) + "," + B + ") scale(" + (SK * cBlick) + "," + SK + ")");
-    beineG("wc", geht ? schritt * 18 : 0);
+    const cSitzt = letzter && sitzt;
+    $("wC").setAttribute("transform", "translate(" + cx.toFixed(1) + "," + (cSitzt ? SITZ : B) + ") scale(" + (SK * cBlick) + "," + SK + ")");
+    if (cSitzt) sitzen("wc", true); else beineG("wc", geht ? schritt * 18 : 0);
+    const mund = sauer ? MUND_SAUER : MUND_LACHEN;
+    if ($("wcM").innerHTML !== mund) $("wcM").innerHTML = mund;
     $("wcArme").setAttribute("opacity", stirn ? 0 : 1); $("wcStirn").setAttribute("opacity", stirn ? 1 : 0);
     // Mitbringsel: in der Hand, dann aufs Nachtkästchen
     dingG.forEach((g, i) => {
@@ -1282,24 +1301,33 @@ const WINTER = (() => {
     });
     // Tine: zittert umso mehr, je mehr Angst sie hat
     const angst = n < 0 ? 0.2 : letzter ? 1 : 0.3 + n * 0.25;
-    const z = angst * (letzter && lt > 6 && lt < 33 ? 3 : 1.6);
+    const z = letzter && lt > 30.5 ? 0 : angst * (letzter && lt > 2.8 ? 3 : 1.6);   // am Ende kein Zittern mehr
     const jx = (Math.random() - 0.5) * z, jy = (Math.random() - 0.5) * z;
     $("wTine").setAttribute("transform", "translate(" + (880 + jx).toFixed(1) + "," + (372 + jy).toFixed(1) + ") rotate(90) scale(-1.5,1.5)");
     $("wTineBunt").setAttribute("opacity", (1 - grau).toFixed(2)); $("wTineGrau").setAttribute("opacity", grau.toFixed(2));
+    // beim letzten Besuch sitzt Tine am Tisch statt im Bett
+    $("wTine").style.display = letzter ? "none" : ""; $("wDecke").style.display = letzter ? "none" : "";
+    $("wTineSitzt").style.display = letzter ? "" : "none"; $("wDeckeFlach").style.display = letzter ? "" : "none";
+    $("wTineSitzt").setAttribute("transform", "translate(" + (STUHL_T + jx).toFixed(1) + "," + (SITZ + jy).toFixed(1) + ") scale(" + (-SK) + "," + SK + ")");
+    sitzen("wsb", true); sitzen("wsg", true);
+    $("wTsBunt").setAttribute("opacity", (1 - grau).toFixed(2)); $("wTsGrau").setAttribute("opacity", grau.toFixed(2));
+    const tk = letzter ? {x: STUHL_T - 8, y: KOPF_S} : TK;
     $("wKalt").setAttribute("opacity", (0.3 * grau).toFixed(2));
     // das Gespenst: legt sich über Tine, dann setzt es sich auf die Couch
-    let gOp = 0, gx = 985, gy = 410, gs = 1.6;
+    // das Gespenst: legt sich über Tine, dann setzt es sich aufs Bett
+    let gOp = 0, gx = STUHL_T, gy = 445, gs = 1.6;
     if (letzter) {
       gOp = ein(15.5, 17, lt);
       const w = ein(30.5, 33, lt);
-      gx = 985 + (350 - 985) * w; gy = 410 - Math.sin(w * Math.PI) * 120 + (412 - 410) * w; gs = 1.6 - 0.25 * w;
+      gx = STUHL_T + (960 - STUHL_T) * w; gy = 445 + (398 - 445) * w - Math.sin(w * Math.PI) * 120; gs = 1.6 - 0.2 * w;
     }
     $("wGeist").setAttribute("transform", "translate(" + gx.toFixed(1) + "," + gy.toFixed(1) + ") scale(" + gs.toFixed(2) + ") rotate(" + (Math.sin(T * 2) * 3).toFixed(1) + ")");
     $("wGeist").setAttribute("opacity", gOp.toFixed(2));
-    zeichneBlase("wBc", blasen.c, cx + 8 * cBlick, KOPF, dt, 10, 1190);
-    zeichneBlase("wBd", blasen.d, cx + 8 * cBlick, KOPF - 6, dt, 10, 1190);
-    zeichneBlase("wBt", blasen.t, TK.x, TK.y, dt, 10, 1190);
-    zeichneBlase("wBe", blasen.e, TK.x, TK.y, dt, 10, 1190);
+    const ck = cSitzt ? KOPF_S : KOPF;
+    zeichneBlase("wBc", blasen.c, cx + 8 * cBlick, ck, dt, 10, 1190);
+    zeichneBlase("wBd", blasen.d, cx + 8 * cBlick, ck - 6, dt, 10, 1190);
+    zeichneBlase("wBt", blasen.t, tk.x, tk.y, dt, 10, 1190);
+    zeichneBlase("wBe", blasen.e, tk.x, tk.y - 6, dt, 10, 1190);
   }
   $("wNochmal").addEventListener("click", () => reset());
   $("wZurueck").addEventListener("click", () => zeige("titel"));
@@ -1309,7 +1337,7 @@ const WINTER = (() => {
 // =============== Seiten ===============
 const FILME = {sommer: SOMMER, spiel2: SPIEL2, herbst: HERBST, spiel: SPIEL, winter: WINTER};
 const TITEL = {sommer: ["Sommer", "Tine und das Gespenst · Film 1 von 3"], spiel2: ["Wie bekommt man Tine?", "Tine und das Gespenst · Spiel 1"],
-  herbst: ["Herbst", "Tine und das Gespenst · Film 2 von 3"], winter: ["Winter", "Tine und das Gespenst · Film 3 von 3"], spiel: ["Wie wird man Tine los?", "Tine und das Gespenst · Spiel 2"]};
+  herbst: ["Herbst", "Tine und das Gespenst · Film 2 von 3"], winter: ["Winter", "Tine und das Gespenst · Film 3 von 3"], spiel: ["Beziehung mit Tine", "Tine und das Gespenst · Spiel 2"]};
 let aktiv = "titel", letzte = 0;
 function zeige(name) {
   aktiv = name;
