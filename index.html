@@ -358,7 +358,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <g id="wDecke"><path d="M848 336q104-16 210 0q14 34 4 72H842q-10-38 6-72z" fill="#e8a3c0" stroke="#22183a" stroke-width="3"/>
       <path d="M880 352q22 14 0 40M940 348q22 16 0 44M1000 348q22 16 0 44" fill="none" stroke="#c97a9e" stroke-width="2"/></g>
       <g id="wC"></g>
-      <g id="wTisch" stroke="#22183a" stroke-width="3"><path d="M322 360h168l8 80H314Z" fill="#f2e2c9"/><path d="M332 372l-6 68M360 372l-4 68M390 372v68M420 372v68M450 372l4 68M478 372l6 68" stroke="#e0c9a8" stroke-width="2"/><rect x="316" y="352" width="180" height="12" rx="4" fill="#f2e2c9"/><path d="M380 352v-14h22v14" fill="#9fc7e8"/></g>
+      <g id="wTisch" stroke="#22183a" stroke-width="3"><path d="M322 360h168l8 80H314Z" fill="#f2e2c9"/><path d="M332 372l-6 68M360 372l-4 68M390 372v68M420 372v68M450 372l4 68M478 372l6 68" stroke="#e0c9a8" stroke-width="2"/><rect x="316" y="352" width="180" height="12" rx="4" fill="#f2e2c9"/><path d="M380 352v-14h22v14" fill="#9fc7e8"/><g id="wTischDinge" stroke-width="2"></g></g>
       <rect id="wKalt" width="1200" height="520" fill="#7f8aa8" opacity="0" pointer-events="none"/>
       <g id="wGeist" opacity="0"></g>
       <g id="wFx"></g>
@@ -485,17 +485,20 @@ const HERBST_ENDE = "";
 // Film 3 „Winter“: Besuche bei der kranken Tine
 // text = Zwischentitel, ding = medizin | suppe | geschenk | tee, tine = [Antwort, nur gedacht?], grau = wie grau sie danach ist (0 … 1)
 const WINTER_BESUCHE = [
-  {text: "", ding: "medizin", carina: "Ich hab dir Medikamente gebracht.", tine: ["Danke …", false], grau: 0.15},
-  {text: "Am nächsten Tag …", ding: "suppe", carina: "Ich hab dir eine Suppe gekocht.", tine: ["Warum ist sie so nett zu mir?", true], grau: 0.3},
-  {text: "Am nächsten Tag …", ding: "geschenk", carina: "Ein kleines Geschenk für dich!", tine: ["…", false], grau: 0.45}
+  {text: "", ding: "medizin", carina: "Ich hab dir Medikamente gebracht.", tine: ["Danke …", false], grau: 0.2},
+  {text: "Am nächsten Tag …", ding: "geschenk", carina: "Ein kleines Geschenk für dich!", tine: ["Ok …", false], grau: 0.4}
 ];
-const WINTER_LETZTER_TEXT = "Ein paar Tage später …";
+// letzter Besuch (am Tisch)
+const WINTER_LETZTER_TEXT = "Am nächsten Tag …";
+const WINTER_LETZTER_DING = "suppe";
+const WINTER_LETZTER_SAGT = "Ich hab dir eine Suppe gekocht.";
 const WINTER_PANIK = ["Ich halte es nicht aus.", "Mir geht es so schlecht.", "Ich habe Panik."];
 const WINTER_TROST = ["Ist okay.", "Ich bin bei dir.", "Wir schaffen das."];
 const WINTER_GESPENST = ["Ich liebe dich nicht.", "Ich hab dich nie geliebt.", "Ich begehre dich nicht."];
 const WINTER_CARINA_DENKT = ["Wie kann ich ihr helfen?", "Sie checkt nicht, was sie fühlt.", "Sie ist so arm …"];
 const WINTER_STIRN = "Das packt ja keiner!";
-const WINTER_GEHEN = ["Mir reicht's … ich bin weg."];
+const WINTER_GEHEN = ["Wie soll ich dagegen ankommen?"];
+// das Gespenst denkt am Ende auf dem Bett (Tine ist dann schon weg)
 const WINTER_TINE_ALLEIN = ["Ahhh, endlich wieder die sichere Einsamkeit.", "Und melden brauch ich mich bei ihr auch nicht mehr, also alles gut gelöst für mich.", "Besser einsam sein, als vor Verlust Angst haben zu müssen."];
 const WINTER_ENDE = "Ende";
 
@@ -1188,7 +1191,7 @@ const WINTER = (() => {
   const B = 450, SK = 1.5, KOPF = B - 150 * SK - 8, TUER = 95, BETT_C = 520;
   const TK = {x: 1072, y: 325};          // wo Tines Kopf im Bett ist (für Sprechblasen)
   const STUHL_C = 250, STUHL_T = 560, SITZ = 508, KOPF_S = SITZ - 150 * SK - 8;
-  const BESUCH = 10, LETZTER = 51, VOR = 2.6;
+  const BESUCH = 10, LETZTER = 53, VOR = 2.6;
   let sitzt, sauer;
   let t, laeuft, warte, blasen, fertig, gesagt, akt, grau, grauZiel, stirn;
   // Carina mit umschaltbaren Armen (normal / Hand an der Stirn)
@@ -1217,6 +1220,7 @@ const WINTER = (() => {
     tee: '<path d="M-10-20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#9fc7e8" stroke="#22183a" stroke-width="2"/><path d="M10-15q8 0 8 5t-8 5" fill="none" stroke="#22183a" stroke-width="2"/><path d="M-2-24q-3-5 0-9" stroke="#bbb" stroke-width="2" fill="none"/>'
   };
   const ABLAGE = [612, 640, 668, 696];
+  const suppeG = document.createElementNS(NS, "g"); suppeG.innerHTML = DINGE[WINTER_LETZTER_DING] || DINGE.suppe; $("wTischDinge").appendChild(suppeG);
   const dingG = [];
   WINTER_BESUCHE.forEach((b, i) => { const g = document.createElementNS(NS, "g"); g.innerHTML = DINGE[b.ding] || DINGE.geschenk; $("wDinge").appendChild(g); dingG.push(g); });
   // Schnee im Fenster
@@ -1227,15 +1231,19 @@ const WINTER = (() => {
   const carinaSagt = (text, denkt, dauer) => { blasen.c = {text: "", rest: 0}; blasen.d = {text: "", rest: 0}; blasen[denkt ? "d" : "c"] = denkt ? {text, rest: dauer || 2, farbe: "#5a5470", grund: "#f1eff6"} : {text, rest: dauer || 2}; };
   // Ablauf des letzten Besuchs: [Sekunde, Aktion]
   const LETZT = [];
-  WINTER_PANIK.forEach((x, i) => LETZT.push([3 + i * 2.2, () => { tineSagt(x, false); }]));
-  WINTER_TROST.forEach((x, i) => LETZT.push([9.8 + i * 2.2, () => { carinaSagt(x, false); grauZiel = Math.min(1, 0.6 + (i + 1) * 0.4 / WINTER_TROST.length); }]));
-  WINTER_GESPENST.forEach((x, i) => LETZT.push([17.6 + i * 2.2, () => { tineSagt(x, false); }]));
-  WINTER_CARINA_DENKT.forEach((x, i) => LETZT.push([24.4 + i * 2.2, () => { carinaSagt(x, true); }]));
+  // Tine erzählt, Carina denkt dazwischen
+  LETZT.push([2.6, () => { carinaSagt(WINTER_LETZTER_SAGT, false); }]);
+  // Tine erzählt → Carina tröstet → Carina denkt dazwischen
+  WINTER_PANIK.forEach((x, i) => LETZT.push([4.6 + i * 6.6, () => { tineSagt(x, false); }]));
+  WINTER_TROST.forEach((x, i) => LETZT.push([6.8 + i * 6.6, () => { carinaSagt(x, false); grauZiel = Math.min(1, 0.45 + (i + 1) * 0.55 / WINTER_TROST.length); }]));
+  WINTER_CARINA_DENKT.forEach((x, i) => LETZT.push([9 + i * 6.6, () => { carinaSagt(x, true); }]));
+  WINTER_GESPENST.forEach((x, i) => LETZT.push([26.2 + i * 2.2, () => { tineSagt(x, false); }]));
   LETZT.push([2.5, () => { sitzt = true; }]);
-  LETZT.push([33.4, () => { sitzt = false; sauer = true; stirn = true; carinaSagt(WINTER_STIRN, false, 2.2); }]);
-  LETZT.push([35.8, () => { stirn = false; }]);
-  WINTER_GEHEN.forEach((x, i) => LETZT.push([36.2 + i * 2.6, () => { carinaSagt(x, false, 2.4); }]));
-  WINTER_TINE_ALLEIN.forEach((x, i) => LETZT.push([41.4 + i * 3, () => { tineSagt(x, true); blasen.e.rest = 2.8; }]));
+  // erst wenn das Gespenst auf dem Bett ist und Tine weg ist
+  LETZT.push([35.6, () => { sitzt = false; sauer = true; stirn = true; carinaSagt(WINTER_STIRN, false, 2.2); }]);
+  LETZT.push([38, () => { stirn = false; }]);
+  WINTER_GEHEN.forEach((x, i) => LETZT.push([38.2 + i * 2.6, () => { carinaSagt(x, false, 2.4); }]));
+  WINTER_TINE_ALLEIN.forEach((x, i) => LETZT.push([43.2 + i * 3, () => { tineSagt(x, true); blasen.e.rest = 2.8; }]));
   LETZT.sort((p, q) => p[0] - q[0]);
   function reset() {
     t = 0; laeuft = false; warte = 1.5; fertig = false; gesagt = 0; akt = -1; grau = 0; grauZiel = 0; stirn = false; sitzt = false; sauer = false;
@@ -1287,7 +1295,7 @@ const WINTER = (() => {
     let cx = -100, cBlick = 1, geht = false;
     const ZIEL = letzter ? STUHL_C : BETT_C;
     if (n >= 0) {
-      const raus0 = letzter ? 38.6 : 7, raus1 = letzter ? 40.6 : 9;
+      const raus0 = letzter ? 40.6 : 7, raus1 = letzter ? 42.6 : 9;
       const rein = ein(0.5, 2.3, lt), raus = ein(raus0, raus1, lt);
       if (lt < raus0) { cx = TUER + (ZIEL - TUER) * rein; geht = rein > 0 && rein < 1; }
       else { cx = ZIEL - (ZIEL - TUER) * raus; cBlick = -1; geht = raus < 1; }
@@ -1308,9 +1316,11 @@ const WINTER = (() => {
       if (n === i) { const w = ein(3.6, 4.2, lt); const hx = cx + 26, hy = B - 90; x = hx + (ABLAGE[i] - hx) * w; y = hy + (360 - hy) * w; }
       g.setAttribute("transform", "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ")");
     });
+    suppeG.style.display = letzter ? "" : "none";
+    if (letzter) { const w = ein(2.3, 2.9, lt); const hx = cx + 26, hy = B - 90; suppeG.setAttribute("transform", "translate(" + (hx + (440 - hx) * w).toFixed(1) + "," + (hy + (352 - hy) * w).toFixed(1) + ")"); }
     // Tine: zittert umso mehr, je mehr Angst sie hat
     const angst = n < 0 ? 0.2 : letzter ? 1 : 0.3 + n * 0.25;
-    const z = letzter && lt > 30.5 ? 0 : angst * (letzter && lt > 2.8 ? 3 : 1.6);   // am Ende kein Zittern mehr
+    const z = letzter && lt > 24 ? 0 : angst * (letzter && lt > 4.8 ? 3 : 1.6);   // am Ende kein Zittern mehr
     const jx = (Math.random() - 0.5) * z, jy = (Math.random() - 0.5) * z;
     $("wTine").setAttribute("transform", "translate(" + (880 + jx).toFixed(1) + "," + (372 + jy).toFixed(1) + ") rotate(90) scale(-1.5,1.5)");
     $("wTineBunt").setAttribute("opacity", (1 - grau).toFixed(2)); $("wTineGrau").setAttribute("opacity", grau.toFixed(2));
@@ -1320,14 +1330,16 @@ const WINTER = (() => {
     $("wTineSitzt").setAttribute("transform", "translate(" + (STUHL_T + jx).toFixed(1) + "," + (SITZ + jy).toFixed(1) + ") scale(" + (-SK) + "," + SK + ")");
     sitzen("wsb", true); sitzen("wsg", true);
     $("wTsBunt").setAttribute("opacity", (1 - grau).toFixed(2)); $("wTsGrau").setAttribute("opacity", grau.toFixed(2));
-    const tk = letzter ? {x: STUHL_T - 8, y: KOPF_S} : TK;
+    // Tine verschwindet, wenn das Gespenst zum Bett fliegt
+    $("wTineSitzt").setAttribute("opacity", letzter ? (1 - ein(32.8, 33.8, lt)).toFixed(2) : 1);
+    let tk = letzter ? {x: STUHL_T - 8, y: KOPF_S} : TK;
+    if (letzter && lt > 35) tk = {x: 960, y: 205};
     $("wKalt").setAttribute("opacity", (0.3 * grau).toFixed(2));
-    // das Gespenst: legt sich über Tine, dann setzt es sich auf die Couch
     // das Gespenst: legt sich über Tine, dann setzt es sich aufs Bett
     let gOp = 0, gx = STUHL_T, gy = 445, gs = 1.6;
     if (letzter) {
-      gOp = ein(15.5, 17, lt);
-      const w = ein(30.5, 33, lt);
+      gOp = ein(24.4, 25.8, lt);
+      const w = ein(32.8, 35.2, lt);
       gx = STUHL_T + (960 - STUHL_T) * w; gy = 445 + (398 - 445) * w - Math.sin(w * Math.PI) * 120; gs = 1.6 - 0.2 * w;
     }
     $("wGeist").setAttribute("transform", "translate(" + gx.toFixed(1) + "," + gy.toFixed(1) + ") scale(" + gs.toFixed(2) + ") rotate(" + (Math.sin(T * 2) * 3).toFixed(1) + ")");
