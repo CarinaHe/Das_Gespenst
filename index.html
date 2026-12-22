@@ -1355,6 +1355,42 @@ const WINTER = (() => {
   return {reset, tick};
 })();
 
+// =============== Besuch melden (erst beim 1. Klick/Tipp) ===============
+// Trage hier deinen Web3Forms Access Key ein (von web3forms.com). Leer = es wird nichts geschickt.
+const BESUCH_KEY = "1135dfae-d494-41ba-8ec0-4c7020f915d2";
+function meldeBesuch() {
+  if (!BESUCH_KEY) return;
+  try { if (sessionStorage.getItem("besuch_gemeldet")) return; sessionStorage.setItem("besuch_gemeldet", "1"); } catch (e) {}
+  const jetzt = new Date().toLocaleString("de-AT");
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "Accept": "application/json"},
+    body: JSON.stringify({
+      access_key: BESUCH_KEY,
+      subject: "Tine und das Gespenst wurde geöffnet",
+      from_name: "Tine und das Gespenst",
+      message: "Die Seite wurde geöffnet und benutzt am " + jetzt + "."
+    })
+  }).catch(() => {});
+}
+["click", "keydown", "touchstart"].forEach(ev => addEventListener(ev, meldeBesuch, {passive: true}));
+// zweite Meldung: wenn der letzte Film „Winter" geöffnet wird
+function meldeWinter() {
+  if (!BESUCH_KEY) return;
+  try { if (sessionStorage.getItem("winter_gemeldet")) return; sessionStorage.setItem("winter_gemeldet", "1"); } catch (e) {}
+  const jetzt = new Date().toLocaleString("de-AT");
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "Accept": "application/json"},
+    body: JSON.stringify({
+      access_key: BESUCH_KEY,
+      subject: "Film „Winter\u201c wurde geöffnet",
+      from_name: "Tine und das Gespenst",
+      message: "Der letzte Film „Winter\u201c wurde geöffnet am " + jetzt + "."
+    })
+  }).catch(() => {});
+}
+
 // =============== Seiten ===============
 const FILME = {sommer: SOMMER, spiel2: SPIEL2, herbst: HERBST, spiel: SPIEL, winter: WINTER};
 const TITEL = {sommer: ["Sommer", "Tine und das Gespenst · Film 1 von 3"], spiel2: ["Wie bekommt man Tine?", "Tine und das Gespenst · Spiel 1"],
@@ -1365,6 +1401,7 @@ function zeige(name) {
   document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("an", x.dataset.v === name));
   $("kopf").hidden = !FILME[name];
   if (TITEL[name]) { $("kopfTitel").textContent = TITEL[name][0]; $("kopfUnter").textContent = TITEL[name][1]; }
+  if (name === "winter") meldeWinter();
   if (FILME[name]) FILME[name].reset();
   scrollTo({top: 0});
 }
