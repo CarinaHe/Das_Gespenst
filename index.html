@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tine oder das Gespenst</title>
-<meta name="claude:search" content="Tine oder das Gespenst: drei kleine animierte Filme (Sommer, Herbst, Winter). Dazu zwei Spiele: Wie bekommt man Tine? und Beziehung mit Tine Im Herbst fährt Tine auf Urlaub und schreibt Carina ständig Nachrichten, und Carina wundert sich. Im Winter ist Tine krank, Carina besucht sie, bis das Gespenst aus Tine spricht, Carina sauer geht und Tine grau in ihrer sicheren Einsamkeit bleibt. Im Sommer ist Tine auf Partys mit Carina verliebt und strahlend, auf dem Heimweg legt sich ein Gespenst über sie und sie wird grau und steif. Gezeichneter, verspielter Stil.">
+<title>Tine und das Gespenst</title>
+<meta name="claude:search" content="Tine und das Gespenst: drei kleine animierte Filme (Sommer, Herbst, Winter). Dazu zwei Spiele: Wie bekommt man Tine? und Beziehung mit Tine Im Herbst fährt Tine auf Urlaub und schreibt Carina ständig Nachrichten, und Carina wundert sich. Im Winter ist Tine krank, Carina besucht sie, bis das Gespenst aus Tine spricht, Carina sauer geht und Tine grau in ihrer sicheren Einsamkeit bleibt. Im Sommer ist Tine auf Partys mit Carina verliebt und strahlend, auf dem Heimweg legt sich ein Gespenst über sie und sie wird grau und steif. Gezeichneter, verspielter Stil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -44,7 +44,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 .zurueck{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:700}
 </style>
 <header class="band kopf" id="kopf" hidden>
-  <div><h1 id="kopfTitel">Sommer</h1><p id="kopfUnter">Tine oder das Gespenst · Film 1 von 3</p></div>
+  <div><h1 id="kopfTitel">Sommer</h1><p id="kopfUnter">Tine und das Gespenst · Film 1 von 3</p></div>
   <div><button class="zurueck" id="zurueck">Zu den Filmen</button><button class="vollbild" id="vollbild" hidden>Vollbild</button></div>
 </header>
 <main class="band" style="padding-top:0">
@@ -132,14 +132,13 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
       <g fill="#e8385f" font-family="Caveat,cursive" font-size="30"><text x="180" y="80">♥</text><text x="108" y="58" font-size="22">♥</text></g>
       <text x="345" y="92" font-family="Caveat,cursive" font-size="26" fill="#a9a6bd">…</text>
     </svg>
-    <h1 class="lang">Tine oder das Gespenst</h1>
+    <h1 class="lang">Tine und das Gespenst</h1>
     <div class="kapitel">
       <button class="film" data-film="sommer"><span class="jz" style="background:#ffd54a">☀</span><span class="nr">Film 1</span><b>Sommer</b></button>
       <button class="film" data-film="spiel2"><span class="jz" style="background:#ffc2d6">💘</span><span class="nr">Spiel 1</span><b>Wie bekommt man Tine?</b></button>
       <button class="film" data-film="herbst"><span class="jz" style="background:#e8a33d">🍂</span><span class="nr">Film 2</span><b>Herbst</b></button>
       <button class="film" data-film="spiel"><span class="jz" style="background:#d6d3e0">👻</span><span class="nr">Spiel 2</span><b>Beziehung mit Tine</b></button>
       <button class="film" data-film="winter"><span class="jz" style="background:#bfe3f5">❄</span><span class="nr">Film 3</span><b>Winter</b></button>
-      <button class="film" data-film="ende"><span class="jz" style="background:#d9d3e6">🎬</span><span class="nr">Zum Schluss</span><b>Das Ende</b></button>
     </div>
   </div>
 </section>
@@ -407,23 +406,6 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
   <div class="aktionen" id="sWahl"></div>
   <p class="hinweis" id="sHinweis"></p>
 </section>
-<section data-v="ende">
-  <div class="szene">
-    <svg id="eSvg" viewBox="0 0 1200 520" role="img" aria-label="Schlussbild: Sternenhimmel, das Gespenst zieht vorbei, groß der Schriftzug Das Ende.">
-      <rect width="1200" height="520" fill="#2b2450"/>
-      <g fill="#fff3c4"><circle cx="120" cy="70" r="2"/><circle cx="320" cy="120" r="1.5"/><circle cx="520" cy="60" r="2.2"/><circle cx="780" cy="90" r="1.5"/><circle cx="980" cy="50" r="2"/><circle cx="1100" cy="150" r="1.6"/><circle cx="220" cy="200" r="1.4"/><circle cx="880" cy="180" r="1.8"/></g>
-      <circle cx="1020" cy="90" r="34" fill="#fff3c4"/><circle cx="1036" cy="80" r="30" fill="#2b2450"/>
-      <g id="eGeist" opacity=".85"></g>
-      <text id="eTitel" x="600" y="300" text-anchor="middle" font-family="Caveat,cursive" font-size="110" fill="#fff3c4" opacity="0">Das Ende</text>
-      <text id="eUnter" x="600" y="360" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="26" fill="#c9bfa0" opacity="0">Danke, dass du bis hierher geschaut hast.</text>
-    </svg>
-    <div class="deckblatt" id="eEnde" hidden style="background:transparent;align-items:flex-end">
-      <div class="zettel" style="padding:12px 18px">
-        <button class="knopf" id="eNochmal">Nochmal ansehen</button> <button class="knopf zart" id="eZurueck">Zu den Filmen</button>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 <script>
 {
@@ -513,11 +495,11 @@ const WINTER_LETZTER_SAGT = "Ich hab dir eine Suppe gekocht.";
 const WINTER_PANIK = ["Ich halte es nicht aus.", "Mir geht es so schlecht.", "Ich habe Panik."];
 const WINTER_TROST = ["Ist okay.", "Ich bin bei dir.", "Wir schaffen das."];
 const WINTER_GESPENST = ["Ich liebe dich nicht.", "Ich hab dich nie geliebt.", "Ich begehre dich nicht."];
-const WINTER_CARINA_DENKT = ["Wie kann ich ihr helfen?", "Es muss schrecklich sein …", "Sie tut mir so leid …"];
+const WINTER_CARINA_DENKT = ["Wie kann ich ihr helfen?", "es muss schrecklich sein...","Sie tut mir so leid …"];
 const WINTER_STIRN = "Das ist ja nicht auszuhalten!";
 const WINTER_GEHEN = ["Wie soll ich dagegen ankommen?"];
 // das Gespenst denkt am Ende auf dem Bett (Tine ist dann schon weg)
-const WINTER_TINE_ALLEIN = ["Ahhh, endlich wieder die sichere Einsamkeit.", "Und melden brauch ich mich bei ihr auch nicht mehr, also alles gut gelöst für mich.", "Besser einsam sein, als vor Verlust Angst haben zu müssen."];
+const WINTER_TINE_ALLEIN = ["Ahhh, endlich wieder die sichere Einsamkeit.",  "Besser einsam sein, als vor Verlust Angst haben zu müssen."];
 const WINTER_ENDE = "Ende";
 
 // Spiel 2 „Beziehung mit Tine“
@@ -1373,68 +1355,10 @@ const WINTER = (() => {
   return {reset, tick};
 })();
 
-// =============== Film 4: Das Ende (Schlussbild) ===============
-const ENDE = (() => {
-  let t, laeuft, warte, fertig;
-  $("eGeist").innerHTML = GEIST;
-  function reset() { t = 0; laeuft = false; warte = 1; fertig = false; $("eEnde").hidden = true; zeichne(0); }
-  function tick(dt) {
-    if (!laeuft) { warte -= dt; if (warte <= 0) laeuft = true; } else t += dt;
-    if (!fertig && t > 3.4) { fertig = true; $("eEnde").hidden = false; $("eNochmal").focus(); }
-    zeichne(dt);
-  }
-  function zeichne() {
-    const T = performance.now() / 1000;
-    $("eTitel").setAttribute("opacity", (laeuft ? Math.min(1, t / 1.6) : 0).toFixed(2));
-    $("eUnter").setAttribute("opacity", Math.max(0, Math.min(1, (t - 1.4) / 1.4)).toFixed(2));
-    $("eGeist").setAttribute("transform", "translate(" + (((T * 50) % 1400) - 120).toFixed(1) + "," + (150 + Math.sin(T) * 18).toFixed(1) + ") scale(1.1)");
-  }
-  $("eNochmal").addEventListener("click", () => reset());
-  $("eZurueck").addEventListener("click", () => zeige("titel"));
-  return {reset, tick};
-})();
-
-// =============== Besuch melden (erst beim 1. Klick/Tipp) ===============
-// Trage hier deinen Web3Forms Access Key ein (von web3forms.com). Leer = es wird nichts geschickt.
-const BESUCH_KEY = "";
-function meldeBesuch() {
-  if (!BESUCH_KEY) return;
-  try { if (sessionStorage.getItem("besuch_gemeldet")) return; sessionStorage.setItem("besuch_gemeldet", "1"); } catch (e) {}
-  const jetzt = new Date().toLocaleString("de-AT");
-  fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {"Content-Type": "application/json", "Accept": "application/json"},
-    body: JSON.stringify({
-      access_key: BESUCH_KEY,
-      subject: "Tine oder das Gespenst wurde geöffnet",
-      from_name: "Tine oder das Gespenst",
-      message: "Die Seite wurde geöffnet und benutzt am " + jetzt + "."
-    })
-  }).catch(() => {});
-}
-["click", "keydown", "touchstart"].forEach(ev => addEventListener(ev, meldeBesuch, {passive: true}));
-// zweite Meldung: wenn jemand den letzten Film „Das Ende" öffnet
-function meldeEnde() {
-  if (!BESUCH_KEY) return;
-  try { if (sessionStorage.getItem("ende_gemeldet")) return; sessionStorage.setItem("ende_gemeldet", "1"); } catch (e) {}
-  const jetzt = new Date().toLocaleString("de-AT");
-  fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {"Content-Type": "application/json", "Accept": "application/json"},
-    body: JSON.stringify({
-      access_key: BESUCH_KEY,
-      subject: "„Das Ende\u201c wurde geöffnet",
-      from_name: "Tine oder das Gespenst",
-      message: "Der letzte Film „Das Ende\u201c wurde geöffnet am " + jetzt + "."
-    })
-  }).catch(() => {});
-}
-{ const eb = document.querySelector('.film[data-film="ende"]'); if (eb) eb.addEventListener("click", meldeEnde); }
-
 // =============== Seiten ===============
-const FILME = {sommer: SOMMER, spiel2: SPIEL2, herbst: HERBST, spiel: SPIEL, winter: WINTER, ende: ENDE};
-const TITEL = {sommer: ["Sommer", "Tine oder das Gespenst · Film 1 von 3"], spiel2: ["Wie bekommt man Tine?", "Tine oder das Gespenst · Spiel 1"],
-  herbst: ["Herbst", "Tine oder das Gespenst · Film 2 von 3"], winter: ["Winter", "Tine oder das Gespenst · Film 3 von 3"], spiel: ["Beziehung mit Tine", "Tine oder das Gespenst · Spiel 2"], ende: ["Das Ende", "Tine oder das Gespenst · Zum Schluss"]};
+const FILME = {sommer: SOMMER, spiel2: SPIEL2, herbst: HERBST, spiel: SPIEL, winter: WINTER};
+const TITEL = {sommer: ["Sommer", "Tine und das Gespenst · Film 1 von 3"], spiel2: ["Wie bekommt man Tine?", "Tine und das Gespenst · Spiel 1"],
+  herbst: ["Herbst", "Tine und das Gespenst · Film 2 von 3"], winter: ["Winter", "Tine und das Gespenst · Film 3 von 3"], spiel: ["Beziehung mit Tine", "Tine und das Gespenst · Spiel 2"]};
 let aktiv = "titel", letzte = 0;
 function zeige(name) {
   aktiv = name;
