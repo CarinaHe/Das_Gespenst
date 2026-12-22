@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tine und das Gespenst</title>
-<meta name="claude:search" content="Tine und das Gespenst: drei kleine animierte Filme (Sommer, Herbst, Winter). Dazu ein Spiel: Wie wird man Tine los? Im Sommer ist Tine auf Partys mit Carina verliebt und strahlend, auf dem Heimweg legt sich ein Gespenst über sie und sie wird grau und steif. Gezeichneter, verspielter Stil.">
+<meta name="claude:search" content="Tine und das Gespenst: drei kleine animierte Filme (Sommer, Herbst, Winter). Dazu zwei Spiele: Wie bekommt man Tine? und Wie wird man Tine los? Im Herbst fährt Tine auf Urlaub und schreibt Carina ständig Nachrichten, und Carina wundert sich. Im Sommer ist Tine auf Partys mit Carina verliebt und strahlend, auf dem Heimweg legt sich ein Gespenst über sie und sie wird grau und steif. Gezeichneter, verspielter Stil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -135,8 +135,9 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <h1 class="lang">Tine und das Gespenst</h1>
     <div class="kapitel">
       <button class="film" data-film="sommer"><span class="jz" style="background:#ffd54a">☀</span><span class="nr">Film 1</span><b>Sommer</b></button>
-      <button class="film" disabled><span class="jz" style="background:#e8a33d">🍂</span><span class="nr">Film 2</span><b>Herbst</b><i>Kommt bald</i></button>
-      <button class="film" data-film="spiel"><span class="jz" style="background:#d6d3e0">👻</span><span class="nr">Spiel</span><b>Wie wird man Tine los?</b></button>
+      <button class="film" data-film="spiel2"><span class="jz" style="background:#ffc2d6">💘</span><span class="nr">Spiel 1</span><b>Wie bekommt man Tine?</b></button>
+      <button class="film" data-film="herbst"><span class="jz" style="background:#e8a33d">🍂</span><span class="nr">Film 2</span><b>Herbst</b></button>
+      <button class="film" data-film="spiel"><span class="jz" style="background:#d6d3e0">👻</span><span class="nr">Spiel 2</span><b>Wie wird man Tine los?</b></button>
       <button class="film" disabled><span class="jz" style="background:#bfe3f5">❄</span><span class="nr">Film 3</span><b>Winter</b><i>Kommt bald</i></button>
     </div>
   </div>
@@ -239,6 +240,94 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     </div>
   </div>
 </section>
+<section data-v="spiel2">
+  <div class="anzeige"><div>Tines Herz: <span class="launebalken"><i id="bBalken" style="width:30%"></i></span> <b id="bProz">30 %</b></div><div>Runde: <b id="bZahl">0</b></div></div>
+  <div class="szene">
+    <svg id="bSvg" viewBox="0 0 1200 520" role="img" aria-label="Spiel: Carina und Tine auf einer Party. Mit coolen Sprüchen kommt Tine näher und wird bunter, mit Gefühlen wird sie grauer.">
+      <defs>
+        <linearGradient id="bNacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1640"/><stop offset="1" stop-color="#4a2f6e"/></linearGradient>
+        <linearGradient id="bStrasse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a33"/><stop offset="1" stop-color="#2d3556"/></linearGradient>
+        <radialGradient id="bLeuchten"><stop offset="0" stop-color="#ffd1e0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd1e0" stop-opacity="0"/></radialGradient>
+        <filter id="bGrau"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".08"/><feFuncG type="linear" slope=".8" intercept=".08"/><feFuncB type="linear" slope=".85" intercept=".1"/></feComponentTransfer></filter>
+      </defs>
+      <g id="bParty">
+        <rect width="1200" height="520" fill="url(#bNacht)"/>
+        <g id="bStrahlen" opacity=".35"><path d="M300 0L200 460H420Z" fill="#ff7ab0"/><path d="M600 0L520 460H720Z" fill="#7ad3ff"/><path d="M900 0L800 460H1020Z" fill="#ffe07a"/></g>
+        <g transform="translate(600,60)"><path d="M0-60v30" stroke="#ccc" stroke-width="2"/><circle r="28" fill="#c9cdd6" stroke="#22183a" stroke-width="2"/><g stroke="#8d93b3" stroke-width="1.5"><path d="M-28 0h56M0-28v56M-20-20l40 40M20-20l-40 40"/></g></g>
+        <g id="bTanzer"></g>
+        <g id="bBoden"></g>
+      </g>
+      <g id="bHeim" style="display:none"></g>
+      <circle id="bGlow" r="150" fill="url(#bLeuchten)" opacity="0"/>
+      <g id="bC"></g>
+      <g id="bTine"><g id="bTineBunt"></g><g id="bTineGrau" filter="url(#bGrau)" opacity="0"></g></g>
+      <g id="bGeist" opacity="0"></g>
+      <g id="bFx"></g>
+      <g id="bBlasen"></g>
+      <rect id="bSchwarz" width="1200" height="520" fill="#000" opacity="0" pointer-events="none"/>
+    </svg>
+    <div class="deckblatt" id="bStart"><div class="zettel"><h2>Wie bekommt man Tine?</h2><p id="bIntro"></p><button class="knopf gross" id="bLos">Los geht's</button></div></div>
+    <div class="deckblatt" id="bSieg" hidden><div class="zettel"><h2>Gewonnen!</h2><p id="bSiegText"></p><button class="knopf" id="bNochmal">Nochmal spielen</button> <button class="knopf zart" id="bZurueck">Zu den Filmen</button></div></div>
+    <div class="deckblatt" id="bAus" hidden><div class="zettel"><h2>Oh nein …</h2><p id="bAusText"></p><button class="knopf" id="bNochmal2">Nochmal probieren</button> <button class="knopf zart" id="bZurueck2">Zu den Filmen</button></div></div>
+  </div>
+  <div class="aktionen" id="bWahl"></div>
+  <p class="hinweis" id="bHinweis"></p>
+</section>
+<section data-v="herbst">
+  <div class="szene">
+    <svg id="hSvg" viewBox="0 0 1200 520" role="img" aria-label="Film Herbst: Tine fährt allein auf Urlaub, ein bisschen grau. Von dort schreibt sie Carina ständig liebe Nachrichten und schickt Fotos, und Carina wundert sich jedes Mal.">
+      <defs>
+        <linearGradient id="hHimmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b26b"/><stop offset="1" stop-color="#fbe3b5"/></linearGradient>
+        <linearGradient id="hWand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d3a6"/><stop offset="1" stop-color="#e9bb86"/></linearGradient>
+        <linearGradient id="hAbend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset=".6" stop-color="#ff5e7e"/><stop offset="1" stop-color="#6d3f8f"/></linearGradient>
+        <radialGradient id="hLeuchten"><stop offset="0" stop-color="#ffd1e0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd1e0" stop-opacity="0"/></radialGradient>
+        <filter id="hGrau"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".08"/><feFuncG type="linear" slope=".8" intercept=".08"/><feFuncB type="linear" slope=".85" intercept=".1"/></feComponentTransfer></filter><clipPath id="hFensterClip"><rect x="80" y="80" width="200" height="170"/></clipPath>
+        <clipPath id="hSchirmClip"><rect x="736" y="96" width="368" height="380"/></clipPath>
+      </defs>
+      <g id="hDraussen">
+        <rect width="1200" height="520" fill="url(#hHimmel)"/>
+        <g stroke="#22183a" stroke-width="3">
+          <path d="M150 440V300" stroke-width="10" stroke="#5a3825"/><circle cx="150" cy="260" r="80" fill="#e8743d"/><circle cx="100" cy="300" r="50" fill="#d9542b"/>
+          <path d="M1060 440V290" stroke-width="10" stroke="#5a3825"/><circle cx="1060" cy="250" r="90" fill="#f0a63a"/><circle cx="1120" cy="300" r="50" fill="#e8743d"/>
+          <rect x="300" y="190" width="240" height="250" fill="#f2e2c9"/><path d="M280 195L420 100L560 195Z" fill="#b5523b"/>
+          <rect x="390" y="320" width="64" height="120" fill="#7a4a2c"/><rect x="320" y="230" width="50" height="50" fill="#9fc7e8"/><rect x="470" y="230" width="50" height="50" fill="#9fc7e8"/>
+        </g>
+        <rect y="440" width="1200" height="80" fill="#9c7b4f"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+      </g>
+      <g id="hDrinnen" style="display:none">
+        <rect width="1200" height="520" fill="url(#hWand)"/>
+        <rect x="80" y="80" width="200" height="170" fill="#f6b26b"/>
+        <g clip-path="url(#hFensterClip)"><circle cx="230" cy="250" r="60" fill="#e8743d" stroke="#22183a" stroke-width="3"/><g id="hBlaetterF"></g></g>
+        <path d="M80 80h200v170H80zM180 80v170M80 165h200" fill="none" stroke="#22183a" stroke-width="4"/>
+        <g stroke="#22183a" stroke-width="3"><path d="M30 440v-120q0-20 20-20h340q20 0 20 20v120" fill="#c0567a"/><rect x="50" y="350" width="340" height="60" rx="14" fill="#d9729a"/></g>
+        <rect y="440" width="1200" height="80" fill="#a8744a"/><path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>
+        <g stroke="#22183a" stroke-width="4">
+          <rect x="720" y="20" width="400" height="490" rx="44" fill="#22183a"/>
+          <rect x="736" y="96" width="368" height="380" fill="#f4f1fb" stroke-width="0"/>
+          <rect x="736" y="44" width="368" height="52" fill="#ffd1e0" stroke-width="0"/>
+        </g>
+        <circle cx="772" cy="70" r="16" fill="#1f8a86" stroke="#22183a" stroke-width="2"/><text x="772" y="76" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#fff">T</text>
+        <text x="800" y="77" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#22183a">Tine ♥</text>
+        <g clip-path="url(#hSchirmClip)"><g id="hChat"></g></g>
+      </g>
+      <g id="hBlaetter"></g>
+      <circle id="hGlow" r="150" fill="url(#hLeuchten)" opacity="0"/>
+      <g id="hC"></g>
+      <g id="hTine"></g>
+      <g id="hKoffer"><rect x="-15" y="-46" width="30" height="40" rx="6" fill="#e8385f" stroke="#22183a" stroke-width="2.5"/><path d="M-6-46v-9h12v9" fill="none" stroke="#22183a" stroke-width="2.5"/><path d="M-15-30h30" stroke="#22183a" stroke-width="2"/><circle cx="-9" cy="-3" r="3" fill="#22183a"/><circle cx="9" cy="-3" r="3" fill="#22183a"/></g>
+      <g id="hHandy"><rect x="-7" y="-12" width="14" height="24" rx="3" fill="#22183a"/><rect x="-5" y="-9" width="10" height="16" fill="#9fc7e8"/></g>
+      <g id="hFx"></g>
+      <g id="hBlasen"></g>
+      <rect id="hSchwarz" width="1200" height="520" fill="#000" opacity="1" pointer-events="none"/>
+      <text id="hTitel" x="600" y="250" text-anchor="middle" font-family="Caveat,cursive" font-size="96" fill="#fff3c4" opacity="0">Herbst</text>
+    </svg>
+    <div class="deckblatt" id="hEnde" hidden style="background:transparent;align-items:flex-end;justify-content:flex-start">
+      <div class="zettel" style="padding:12px 18px">
+        <button class="knopf" id="hNochmal">Nochmal ansehen</button> <button class="knopf zart" id="hZurueck">Zu den Filmen</button>
+      </div>
+    </div>
+  </div>
+</section>
 <section data-v="spiel">
   <div class="anzeige"><div>Gespenst: <span class="launebalken"><i id="sBalken" style="width:0"></i></span> <b id="sProz">0 %</b></div><div>Nette Taten: <b id="sZahl">0</b></div></div>
   <div class="szene">
@@ -289,7 +378,64 @@ const SOMMER_GEDANKEN = [
 ];
 const SOMMER_ENDE = "Fortsetzung folgt …";
 
-// Spiel „Wie wird man Tine los?“: [Knopf, was Carina sagt, was Tine antwortet, wie viel grauer sie wird (in %), denkt sie es nur?]
+// Spiel 1 „Wie bekommt man Tine?“: [was Carina sagt, was Tine antwortet]
+// gefühllos = gut, Tine kommt näher
+const SPIEL2_COOL = [
+  ["Eh klar, nur Freundschaft.", "♥ Echt? Cool!"],
+  ["Passt schon, kein Problem.", "♥ ♥"],
+  ["Mir egal, wie du willst.", "Okay! ♥"],
+  ["Ist eh nix Ernstes.", "♥ ♥ ♥"],
+  ["Schauen wir mal.", "♥"],
+  ["Nimm's locker.", "Ja, voll! ♥"],
+  ["Kein Stress.", "♥ ♥"],
+  ["Wir sind ja nur Kumpels.", "Genau! ♥"],
+  ["Kannst ja mal vorbeischauen. Oder nicht.", "Vielleicht schon … ♥"],
+  ["Ich hab eh nicht viel Zeit.", "♥ ♥ ♥"]
+];
+// mit Gefühl = schlecht, Tine wird grauer (sie denkt die Antwort nur)
+const SPIEL2_WARM = [
+  ["Du gefällst mir.", "Zu nah …"],
+  ["Ich mag dich.", "Ich fühle nichts."],
+  ["Ich hab dich vermisst.", "Achtung, Gefahr!"],
+  ["Du bist mir wichtig.", "Oberflächlich ist sicher."],
+  ["Bleib heute bei mir.", "Nichts wie weg …"]
+];
+const SPIEL2_START = 30, SPIEL2_PLUS = 18, SPIEL2_MINUS = 22;
+const SPIEL2_INTRO = "Party! Tine ist auch da – aber noch ein bisschen grau. Du bist Carina. Wähle, was du sagst: Je gefühlloser, desto besser! Auf keinen Fall zeigen, dass du sie magst – sonst kommt das Gespenst zurück.";
+const SPIEL2_RUF = "Carina! ♥";
+const SPIEL2_SIEG = "Nach # Runden fällt dir Tine plötzlich um den Hals – und ihr geht gemeinsam nach Hause.";
+const SPIEL2_AUS = "Zu viel Gefühl! Tine ist wieder ganz das Gespenst und weg. Probier's nochmal – und bleib schön cool.";
+
+// Film 2 „Herbst“: Abschied [Sekunde, wer (c = Carina sagt, d = Carina denkt, t = Tine), Text]
+const HERBST_ABSCHIED = [[0.8, "t", "Ich fahr dann mal auf Urlaub. Keine Ahnung, was nachher ist."], [3.4, "c", "Ja, ja."], [5.4, "d", "Damit hat es sich eh erledigt."]];
+const HERBST_TINE_GRAU = 0.5;   // wie grau Tine beim Abschied ist (0 = bunt, 1 = ganz grau)
+// Nachrichten aus dem Urlaub: ["text", Text] oder ["foto", meer | sonne | eis | selfie, Text darunter]
+const HERBST_NACHRICHTEN = [
+  ["text", "Bin gut angekommen! ♥"],
+  ["foto", "meer", "Schau, das Meer!"],
+  ["text", "Ich denke die ganze Zeit an dich."],
+  ["foto", "selfie", "Für dich ♥"],
+  ["text", "Ich wünschte, du wärst hier."],
+  ["foto", "sonne", "Sonnenuntergang, nur ohne dich …"],
+  ["text", "Ich vermisse dich so!"],
+  ["foto", "eis", "Das Eis würde dir schmecken!"],
+  ["text", "Ich hab gerade so an dich gedacht. ♥"]
+];
+// Carina wundert sich nach jeder Nachricht: [Text, nur gedacht?] (leer = nichts)
+const HERBST_CARINA = [
+  ["Oh. Eine Nachricht.", false],
+  ["Schon wieder eine Nachricht?", false],
+  ["Noch eine?!", false],
+  ["Obwohl ich gar nicht zurückschreibe …", true],
+  ["Schon wieder?", false],
+  ["Und noch eine …", false],
+  ["Ich hab doch gar nicht geantwortet!", true],
+  ["Schon wieder eine Nachricht!", false],
+  ["Unglaublich …", true]
+];
+const HERBST_ENDE = "Fortsetzung folgt …";
+
+// Spiel 2 „Wie wird man Tine los?“: [Knopf, was Carina sagt, was Tine antwortet, wie viel grauer sie wird (in %), denkt sie es nur?]
 const SPIEL_TATEN = [
   ["Kaffee bringen", "Ich hab dir einen Kaffee mitgebracht.", "Warum machst du das?", 14, false],
   ["Kompliment machen", "Du siehst heute toll aus!", "Das sagst du doch nur so.", 15, false],
@@ -302,7 +448,7 @@ const SPIEL_TATEN = [
   ["Liebe Nachricht schreiben", "Ich denk an dich! ♥", "Oberflächlich ist sicher.", 15, true],
   ["Kuchen backen", "Ich hab dir deinen Lieblingskuchen gebacken!", "Ich hab keinen Hunger.", 14, false]
 ];
-const SPIEL_INTRO = "Du bist Carina. Tine himmelt dich an und läuft dir überall hinterher. Wie wirst du sie los? Ganz einfach: Sei nett zu ihr! Denn bei allem Netten, was du tust, bekommt Tine Angst, verletzt zu werden – und wird ein bisschen mehr zum Gespenst.";
+const SPIEL_INTRO = "Du bist mit Tine zusammen, was machst du, damit sie sich wohlfühlt und es ihr gefällt? Denn wenn du zu viel Nettes tust, bekommt Tine Angst, verletzt zu werden – und wird ein bisschen mehr zum Gespenst.";
 const SPIEL_FLUCHT = "Huuuu …";
 const SPIEL_SIEG = "Tine ist ganz zum Gespenst geworden und davongelaufen. Sie hatte einfach zu viel Angst, verletzt zu werden.";
 // ================= ENDE ANPASSEN =================
@@ -664,9 +810,277 @@ const SPIEL = (() => {
   return {reset, tick};
 })();
 
+function beineG(p, w) {
+  $(p + "1").setAttribute("transform", "rotate(" + w.toFixed(1) + ",-5,-72)");
+  $(p + "2").setAttribute("transform", "rotate(" + (-w).toFixed(1) + ",5,-72)");
+}
+const MUND_GRAU = '<rect x="4" y="-129" width="10" height="5" fill="#f2c9a5"/><path d="M5-126h7" stroke="#22183a" stroke-width="2" stroke-linecap="round"/>';
+const WANGEN = '<circle cx="9" cy="-127" r="3.5" fill="#f28aa8" opacity=".7"/>';
+// Hintergrund kopieren, ohne doppelte ids
+function kopie(quelle, ziel) {
+  const k = $(quelle).cloneNode(true);
+  k.removeAttribute("id"); k.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  k.style.display = "";
+  $(ziel).appendChild(k);
+}
+
+// =============== Spiel 1: Wie bekommt man Tine? ===============
+const SPIEL2 = (() => {
+  const B = 450, SK = 1.6, KOPF = B - 150 * SK - 8, CX = 380;
+  let herz, anzeige, zahl, phase, pt, blasen, herzT, wartet, tx;
+  $("bC").innerHTML = figurCarina("bc");
+  $("bTineBunt").innerHTML = figurDu("bb", WANGEN);
+  $("bTineGrau").innerHTML = figurDu("bg", MUND_GRAU);
+  $("bGeist").innerHTML = GEIST;
+  $("bBlasen").innerHTML = blaseHTML("bBc") + blaseHTML("bBt") + denkHTML("bBd");
+  $("bTanzer").innerHTML = [["#5b8dd6", 150], ["#e8a33d", 600], ["#8a5a9e", 1100]].map(([f, x], i) =>
+    '<g id="bz' + i + '" transform="translate(' + x + ',440)" opacity=".7">' + figurGast({shirt: f, hose: "#3b3550", haut: "#e8c3a0", haar: "#2b1a12", lang: i === 1}) + '</g>').join("");
+  let boden = "";
+  for (let i = 0; i < 12; i++) boden += '<rect id="bb_' + i + '" x="' + (i * 100) + '" y="440" width="100" height="80" stroke="#22183a" stroke-width="2"/>';
+  $("bBoden").innerHTML = boden + '<path d="M0 440h1200" stroke="#22183a" stroke-width="3"/>';
+  kopie("bgHeim", "bHeim");
+  const FARBEN = ["#ff7ab0", "#7ad3ff", "#ffe07a", "#b88cff", "#7cc072"];
+  const mischen = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function neueWahl() {
+    const cool = mischen(SPIEL2_COOL.slice()).slice(0, 2).map(x => ({x, gut: true}));
+    const warm = [{x: zufall(SPIEL2_WARM), gut: false}];
+    const wahl = mischen(cool.concat(warm));
+    $("bWahl").innerHTML = "";
+    wahl.forEach(w => {
+      const b = document.createElement("button");
+      b.textContent = "„" + w.x[0] + "“";
+      b.addEventListener("click", () => sag(w));
+      $("bWahl").appendChild(b);
+    });
+  }
+  function sag(w) {
+    if (phase !== "spiel" || wartet > 0) return;
+    zahl++; wartet = 1.4;
+    $("bWahl").querySelectorAll("button").forEach(b => b.disabled = true);
+    blasen.c = {text: w.x[0], rest: 1.8};
+    blasen.t = {text: "", rest: 0}; blasen.d = {text: "", rest: 0};
+    setTimeout(() => {
+      if (w.gut) {
+        herz = Math.min(100, herz + SPIEL2_PLUS);
+        blasen.t = {text: w.x[1], rest: 2, farbe: "#e8385f", grund: "#fff0f5"};
+        for (let i = 0; i < 3; i++) setTimeout(() => effekt("bFx", tx + (Math.random() - 0.5) * 60, KOPF - 20, "♥", "#e8385f", 34), i * 180);
+        $("bHinweis").textContent = "Sehr gut, schön gefühllos! Tine kommt näher.";
+      } else {
+        herz = Math.max(0, herz - SPIEL2_MINUS);
+        blasen.d = {text: w.x[1], rest: 2, farbe: "#5a5470", grund: "#e4e4ea"};
+        $("bHinweis").textContent = "Zu viel Gefühl! Das Gespenst kommt zurück …";
+      }
+      if (herz >= 100) { phase = "umarmen"; pt = 0; $("bWahl").innerHTML = ""; $("bHinweis").textContent = ""; }
+      else if (herz <= 0) { phase = "weg"; pt = 0; $("bWahl").innerHTML = ""; $("bHinweis").textContent = ""; }
+      else setTimeout(() => { if (phase === "spiel") neueWahl(); }, 900);
+    }, 1100);
+  }
+  function reset() {
+    herz = SPIEL2_START; anzeige = herz; zahl = 0; phase = "start"; pt = 0; herzT = 0; wartet = 0;
+    blasen = {c: {text: "", rest: 0}, t: {text: "", rest: 0}, d: {text: "", rest: 0}};
+    $("bWahl").innerHTML = ""; $("bHinweis").textContent = ""; $("bFx").innerHTML = "";
+    $("bIntro").textContent = SPIEL2_INTRO;
+    $("bStart").hidden = false; $("bSieg").hidden = true; $("bAus").hidden = true;
+    zeichne(0);
+  }
+  $("bLos").addEventListener("click", () => { $("bStart").hidden = true; phase = "spiel"; neueWahl(); });
+  for (const id of ["bNochmal", "bNochmal2"]) $(id).addEventListener("click", () => reset());
+  for (const id of ["bZurueck", "bZurueck2"]) $(id).addEventListener("click", () => zeige("titel"));
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  function tick(dt) {
+    pt += dt; wartet -= dt;
+    anzeige += (herz - anzeige) * Math.min(1, dt * 3);
+    if (phase === "umarmen") {
+      if (pt > 0.9 && pt - dt <= 0.9) { blasen.t = {text: SPIEL2_RUF, rest: 1.6, farbe: "#e8385f", grund: "#fff0f5"}; for (let i = 0; i < 8; i++) setTimeout(() => effekt("bFx", CX + 30 + (Math.random() - 0.5) * 120, KOPF - 10 - Math.random() * 40, "♥", "#e8385f", 30 + Math.random() * 20), i * 120); }
+      if (pt > 3.2) { phase = "heim"; pt = 0; }
+    }
+    if (phase === "heim") {
+      herzT -= dt;
+      if (herzT <= 0 && pt > 1 && pt < 6) { herzT = 0.4; effekt("bFx", 1150 - 900 * ein(0.8, 6.6, pt) + (Math.random() - 0.5) * 80, KOPF - 20, "♥", "#e8385f", 30); }
+      if (pt > 7.4) { phase = "ende"; $("bSiegText").textContent = SPIEL2_SIEG.replace("#", zahl); $("bSieg").hidden = false; $("bNochmal").focus(); }
+    }
+    if (phase === "weg" && pt > 3) { phase = "ende"; $("bAusText").textContent = SPIEL2_AUS; $("bAus").hidden = false; $("bNochmal2").focus(); }
+    if (phase === "spiel" || phase === "start") {
+      herzT -= dt;
+      if (herzT <= 0 && anzeige > 45) { herzT = 2.2 - anzeige / 60; effekt("bFx", tx + (Math.random() - 0.5) * 50, KOPF - 10, "♥", "#e8385f", 26); }
+    }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    const m = Math.min(1, Math.max(0, anzeige / 100));
+    $("bBalken").style.width = (m * 100).toFixed(0) + "%";
+    $("bBalken").style.background = m > 0.5 ? "#e8385f" : "#8d88a8";
+    $("bProz").textContent = Math.round(herz) + " %";
+    $("bZahl").textContent = zahl;
+    const T = performance.now() / 1000;
+    const tk = Math.floor(T * 3);
+    for (let i = 0; i < 12; i++) $("bb_" + i).setAttribute("fill", FARBEN[(i + tk) % FARBEN.length]);
+    $("bStrahlen").setAttribute("transform", "translate(" + (Math.sin(T * 0.8) * 80).toFixed(1) + ",0)");
+    for (let i = 0; i < 3; i++) $("bz" + i).setAttribute("transform", "translate(" + [150, 600, 1100][i] + "," + (440 - Math.abs(Math.sin(T * 5 + i)) * 10).toFixed(1) + ")");
+    const heim = phase === "heim" || (phase === "ende" && herz >= 100);
+    $("bParty").style.display = heim ? "none" : ""; $("bHeim").style.display = heim ? "" : "none";
+    let cx = CX, cBlick = 1, cy = B, tineBlick = -1, rot = 0, bunt = m, geist = 0.75 * (1 - m) * (1 - m), tineOp = 1, geht = false;
+    tx = 1000 - m * 300;
+    if (phase === "umarmen") {
+      const w = ein(0, 0.9, pt);
+      tx = 700 + (CX + 46 - 700) * w; bunt = 1; geist = 0;
+      rot = -14 * ein(0.8, 1.1, pt); geht = w < 1;
+    }
+    if (heim) {
+      // gemeinsam nach Hause, nach links zur Haustür
+      const w = ein(0.8, 6.6, pt);
+      cx = 1150 - 900 * w; tx = cx + 75; cBlick = -1; bunt = 1; geist = 0; geht = w > 0 && w < 1;
+      tineOp = 1 - ein(6.6, 7.2, pt);
+      $("bSchwarz").setAttribute("opacity", Math.max(1 - ein(0, 0.7, pt), ein(6.8, 7.4, pt)).toFixed(2));
+    } else if (phase === "umarmen") {
+      $("bSchwarz").setAttribute("opacity", ein(2.5, 3.2, pt).toFixed(2));
+    } else $("bSchwarz").setAttribute("opacity", 0);
+    if (phase === "weg" || (phase === "ende" && herz <= 0)) {
+      bunt = 0; geist = 0.85; tineBlick = 1; geht = true;
+      tx = 1000 + ein(0.5, 3, pt) * 400;
+    }
+    const schritt = Math.sin(T * 9);
+    const hops = (phase === "spiel" || phase === "start") ? Math.abs(Math.sin(T * 6)) * 7 * m : geht && bunt > 0.5 ? Math.abs(Math.sin(T * 9)) * 5 : 0;
+    $("bTine").setAttribute("transform", "translate(" + tx.toFixed(1) + "," + (B - hops).toFixed(1) + ") rotate(" + rot + ") scale(" + (SK * tineBlick) + "," + SK + ")");
+    $("bTine").setAttribute("opacity", tineOp.toFixed(2));
+    $("bTineBunt").setAttribute("opacity", bunt.toFixed(2)); $("bTineGrau").setAttribute("opacity", (1 - bunt).toFixed(2));
+    beineG("bb", geht ? schritt * 20 : 0); beineG("bg", geht ? schritt * 10 : 0);
+    $("bC").setAttribute("transform", "translate(" + cx.toFixed(1) + "," + cy + ") scale(" + (SK * cBlick) + "," + SK + ")");
+    $("bC").setAttribute("opacity", tineOp.toFixed(2));
+    beineG("bc", heim && geht ? -schritt * 18 : 0);
+    $("bGlow").setAttribute("cx", tx.toFixed(1)); $("bGlow").setAttribute("cy", B - 120); $("bGlow").setAttribute("opacity", (0.8 * bunt * tineOp).toFixed(2));
+    $("bGeist").setAttribute("transform", "translate(" + tx.toFixed(1) + "," + B + ") scale(1.9) rotate(" + (Math.sin(T * 2) * 3).toFixed(1) + ")");
+    $("bGeist").setAttribute("opacity", geist.toFixed(2));
+    zeichneBlase("bBc", blasen.c, cx + 8, KOPF, dt, 10, 1190);
+    zeichneBlase("bBt", blasen.t, tx - 8, KOPF, dt, 10, 1190);
+    zeichneBlase("bBd", blasen.d, tx - 8, KOPF - 6, dt, 10, 1190);
+  }
+  return {reset, tick};
+})();
+
+// =============== Film 2: Herbst ===============
+const HERBST = (() => {
+  const B = 450, SK = 1.5, KOPF = B - 150 * SK - 8;
+  const S1 = 11;                 // Abschied, danach die Nachrichten
+  const ABSTAND = 3.4;           // Sekunden zwischen zwei Nachrichten
+  let t, laeuft, warte, blasen, gesagt, nachr, chatY, chatZiel, fertig, herzT;
+  $("hC").innerHTML = figurCarina("hc");
+  $("hTine").innerHTML = '<g id="htBunt">' + figurDu("ht", "") + '</g><g id="htGrau" filter="url(#hGrau)">' + figurDu("htg", MUND_GRAU) + '</g>';
+  $("hBlasen").innerHTML = blaseHTML("hBc") + blaseHTML("hBt") + denkHTML("hBd");
+  // fallende Blätter
+  const LAUB = ["#e8743d", "#d9542b", "#f0a63a", "#b5523b"];
+  const blatt = f => '<path d="M0-8q8 0 8 8q0 8-8 8q-8 0-8-8q0-8 8-8z" fill="' + f + '" stroke="#22183a" stroke-width="1.5" transform="scale(1,.6)"/>';
+  const BL = [], BLF = [];
+  for (let i = 0; i < 16; i++) { const g = document.createElementNS(NS, "g"); g.innerHTML = blatt(LAUB[i % 4]); $("hBlaetter").appendChild(g); BL.push({g, x: Math.random() * 1200, y: Math.random() * 520, v: 30 + Math.random() * 40, ph: Math.random() * 6}); }
+  for (let i = 0; i < 5; i++) { const g = document.createElementNS(NS, "g"); g.innerHTML = blatt(LAUB[i % 4]); $("hBlaetterF").appendChild(g); BLF.push({g, x: 80 + Math.random() * 200, y: 80 + Math.random() * 170, v: 25 + Math.random() * 20, ph: Math.random() * 6}); }
+  // Fotos im Chat
+  const FOTOS = {
+    meer: '<rect width="220" height="140" fill="#8fd0f5"/><circle cx="180" cy="34" r="18" fill="#ffd54a"/><rect y="70" width="220" height="40" fill="#2d7fc1"/><rect y="105" width="220" height="35" fill="#f2d79b"/><path d="M40 110q4-40-6-62M34 48q-20 0-26 12M34 48q18-6 28 6M34 48q-4-16-20-18" fill="none" stroke="#3d6b4f" stroke-width="5" stroke-linecap="round"/>',
+    sonne: '<rect width="220" height="140" fill="url(#hAbend)"/><circle cx="110" cy="92" r="30" fill="#ffd54a"/><rect y="92" width="220" height="48" fill="#3b2a5e"/><path d="M60 104h100M80 116h60M95 128h30" stroke="#ffd54a" stroke-width="3" stroke-linecap="round" opacity=".7"/>',
+    eis: '<rect width="220" height="140" fill="#ffe6ef"/><path d="M95 70l15 60l15-60z" fill="#e0a85e" stroke="#22183a" stroke-width="2.5"/><circle cx="102" cy="62" r="16" fill="#ff9fc0" stroke="#22183a" stroke-width="2.5"/><circle cx="120" cy="58" r="16" fill="#fff3c4" stroke="#22183a" stroke-width="2.5"/><circle cx="111" cy="42" r="15" fill="#8a5a3b" stroke="#22183a" stroke-width="2.5"/>',
+    selfie: '<rect width="220" height="140" fill="#8fd0f5"/><rect y="95" width="220" height="45" fill="#2d7fc1"/><g transform="translate(110,250) scale(1.5,1.5)">' + figurDu("hsf", WANGEN) + '</g><text x="170" y="40" font-size="26" fill="#e8385f">♥</text>'
+  };
+  function nachricht(n) {
+    const [art, a, b] = HERBST_NACHRICHTEN[n];
+    const g = document.createElementNS(NS, "g");
+    let h;
+    const zeilen = txt => { const w = txt.split(" "), z = [""]; w.forEach(x => { if ((z[z.length - 1] + " " + x).trim().length > 26) z.push(x); else z[z.length - 1] = (z[z.length - 1] + " " + x).trim(); }); return z; };
+    if (art === "text") {
+      const z = zeilen(a), breite = Math.min(320, Math.max(...z.map(x => x.length)) * 9.6 + 28);
+      h = z.length * 24 + 18;
+      g.innerHTML = '<rect width="' + breite + '" height="' + h + '" rx="16" fill="#fff" stroke="#22183a" stroke-width="2"/>' +
+        z.map((x, i) => '<text x="14" y="' + (29 + i * 24) + '" font-family="Nunito,sans-serif" font-weight="700" font-size="17" fill="#22183a">' + x + '</text>').join("");
+    } else {
+      const z = zeilen(b || "");
+      h = 160 + z.length * 24 + (b ? 6 : 0);
+      g.innerHTML = '<rect width="240" height="' + h + '" rx="16" fill="#fff" stroke="#22183a" stroke-width="2"/><g transform="translate(10,10)"><svg width="220" height="140" viewBox="0 0 220 140" overflow="hidden">' + FOTOS[a] + '</svg><rect width="220" height="140" rx="6" fill="none" stroke="#22183a" stroke-width="2"/></g>' +
+        z.map((x, i) => '<text x="14" y="' + (174 + i * 24) + '" font-family="Nunito,sans-serif" font-weight="700" font-size="17" fill="#22183a">' + x + '</text>').join("");
+    }
+    g.setAttribute("transform", "translate(752," + chatY + ")");
+    g.setAttribute("class", "plopp");
+    $("hChat").appendChild(g);
+    chatY += h + 12;
+    if (chatY > 466) chatZiel = Math.min(0, 466 - chatY);
+  }
+  function reset() {
+    t = 0; laeuft = false; warte = 1.5; gesagt = 0; nachr = 0; chatY = 108; chatZiel = 0; fertig = false; herzT = 0;
+    blasen = {c: {text: "", rest: 0}, t: {text: "", rest: 0}, d: {text: "", rest: 0}};
+    $("htBunt").setAttribute("opacity", 1 - HERBST_TINE_GRAU); $("htGrau").setAttribute("opacity", HERBST_TINE_GRAU);
+    $("hChat").innerHTML = ""; $("hChat").setAttribute("transform", ""); $("hChat").dataset.y = 0;
+    $("hFx").innerHTML = ""; $("hEnde").hidden = true; $("hTitel").textContent = "Herbst";
+    zeichne(0);
+  }
+  const ein = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  const VOR = 2.6;
+  function tick(dt) {
+    if (!laeuft) { warte -= dt; if (warte <= 0) laeuft = true; zeichne(dt); return; }
+    t += dt;
+    const lt = t - VOR;
+    if (lt >= 0 && lt < S1) {
+      while (gesagt < HERBST_ABSCHIED.length && lt >= HERBST_ABSCHIED[gesagt][0]) {
+        const [, wer, text] = HERBST_ABSCHIED[gesagt++];
+        blasen[wer] = wer === "d" ? {text, rest: 2.2, farbe: "#5a5470", grund: "#f1eff6"} : {text, rest: 2.2};
+      }
+    }
+    if (lt >= S1) {
+      const nt = lt - S1 - 1.5;
+      while (nachr < HERBST_NACHRICHTEN.length && nt >= nachr * ABSTAND) {
+        nachricht(nachr);
+        effekt("hFx", 700, 60, "pling!", "#e8385f", 34);
+        setTimeout(() => effekt("hFx", 330, KOPF - 20, "?!", "#22183a", 40), 300);
+        const re = HERBST_CARINA[nachr];
+        if (re && re[0]) setTimeout(() => { blasen.c = {text: "", rest: 0}; blasen.d = {text: "", rest: 0}; blasen[re[1] ? "d" : "c"] = re[1] ? {text: re[0], rest: 2.2, farbe: "#5a5470", grund: "#f1eff6"} : {text: re[0], rest: 2.2}; }, 900);
+        nachr++;
+      }
+      if (!fertig && nachr >= HERBST_NACHRICHTEN.length && nt > (nachr - 1) * ABSTAND + 4) { fertig = true; $("hEnde").hidden = false; }
+    }
+    zeichne(dt);
+  }
+  function zeichne(dt) {
+    const lt = t - VOR, T = performance.now() / 1000;
+    const draussen = lt < S1;
+    $("hDraussen").style.display = draussen ? "" : "none"; $("hDrinnen").style.display = draussen ? "none" : "";
+    $("hBlaetter").style.display = draussen ? "" : "none";
+    for (const l of BL) { l.y += l.v * dt; if (l.y > 530) { l.y = -10; l.x = Math.random() * 1200; } l.g.setAttribute("transform", "translate(" + (l.x + Math.sin(T * 1.5 + l.ph) * 25).toFixed(1) + "," + l.y.toFixed(1) + ") rotate(" + ((T * 60 + l.ph * 50) % 360).toFixed(0) + ")"); }
+    for (const l of BLF) { l.y += l.v * dt; if (l.y > 260) { l.y = 70; l.x = 80 + Math.random() * 200; } l.g.setAttribute("transform", "translate(" + (l.x + Math.sin(T * 1.5 + l.ph) * 15).toFixed(1) + "," + l.y.toFixed(1) + ") rotate(" + ((T * 60 + l.ph * 50) % 360).toFixed(0) + ")"); }
+    // Abblenden
+    let schwarz = lt < 0 ? 1 : lt < S1 ? Math.max(1 - ein(0, 0.7, lt), ein(S1 - 0.7, S1, lt)) : 1 - ein(S1, S1 + 0.7, lt);
+    $("hSchwarz").setAttribute("opacity", schwarz.toFixed(2));
+    $("hTitel").setAttribute("opacity", (laeuft && lt < 0 ? Math.min(ein(0, 0.8, t), 1 - ein(1.8, 2.5, t)) : 0).toFixed(2));
+    const schritt = Math.sin(T * 9);
+    let cx = 450, cBlick = 1, tx = 570, tBlick = -1, rot = 0, tGeht = false, koffer = true, tOp = 1;
+    if (draussen) {
+      if (lt > 7.4) { tBlick = 1; tGeht = true; tx = 570 + (lt - 7.4) * 230; }
+    } else {
+      cx = 300; tOp = 0; koffer = false;
+    }
+    const hops = tGeht ? Math.abs(Math.sin(T * 9)) * 3 : 0;
+    $("hTine").setAttribute("transform", "translate(" + tx.toFixed(1) + "," + (B - hops).toFixed(1) + ") rotate(" + rot.toFixed(1) + ") scale(" + (SK * tBlick) + "," + SK + ")");
+    $("hTine").setAttribute("opacity", tOp);
+    beineG("ht", tGeht ? schritt * 20 : 0);
+    $("hKoffer").setAttribute("transform", "translate(" + (tx + 38 * tBlick).toFixed(1) + "," + B + ") scale(1.3)");
+    $("hKoffer").style.display = koffer ? "" : "none";
+    $("hGlow").setAttribute("cx", draussen ? 510 : 300); $("hGlow").setAttribute("cy", B - 120); $("hGlow").setAttribute("opacity", 0);
+    $("hC").setAttribute("transform", "translate(" + cx + "," + B + ") scale(" + (SK * cBlick) + "," + SK + ")");
+    $("hHandy").setAttribute("transform", "translate(" + (cx + 30) + "," + (B - 100) + ") rotate(-15) scale(1.4)");
+    $("hHandy").style.display = draussen ? "none" : "";
+    // Chat nach oben schieben
+    const y = +($("hChat").dataset.y || 0) + (chatZiel - +($("hChat").dataset.y || 0)) * Math.min(1, dt * 4);
+    $("hChat").dataset.y = y; $("hChat").setAttribute("transform", "translate(0," + y.toFixed(1) + ")");
+    if (fertig) { $("hTitel").textContent = HERBST_ENDE; $("hTitel").setAttribute("opacity", 0); }
+    zeichneBlase("hBc", blasen.c, cx + 8, KOPF, dt, 10, draussen ? 1190 : 700);
+    zeichneBlase("hBt", blasen.t, tx - 8 * tBlick, KOPF, dt, 10, 1190);
+    zeichneBlase("hBd", blasen.d, cx + 8, KOPF - 6, dt, 10, draussen ? 1190 : 700);
+  }
+  $("hNochmal").addEventListener("click", () => reset());
+  $("hZurueck").addEventListener("click", () => zeige("titel"));
+  return {reset, tick};
+})();
+
 // =============== Seiten ===============
-const FILME = {sommer: SOMMER, spiel: SPIEL};
-const TITEL = {sommer: ["Sommer", "Tine und das Gespenst · Film 1 von 3"], spiel: ["Wie wird man Tine los?", "Tine und das Gespenst · Das Spiel"]};
+const FILME = {sommer: SOMMER, spiel2: SPIEL2, herbst: HERBST, spiel: SPIEL};
+const TITEL = {sommer: ["Sommer", "Tine und das Gespenst · Film 1 von 3"], spiel2: ["Wie bekommt man Tine?", "Tine und das Gespenst · Spiel 1"],
+  herbst: ["Herbst", "Tine und das Gespenst · Film 2 von 3"], spiel: ["Wie wird man Tine los?", "Tine und das Gespenst · Spiel 2"]};
 let aktiv = "titel", letzte = 0;
 function zeige(name) {
   aktiv = name;
